@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome</title>
-    <link rel="icon" type="image/webp" href="kg1.webp">
+    <link rel="icon" type="image/webp" href="aus19.webp">
     <style>
         * {
             margin: 0;
@@ -96,42 +96,48 @@
             padding: 10px 0;
         }
 
-        .instruction-text {
-            color: #00ffff;
-            font-size: clamp(0.9rem, 3.8vw, 1.15rem);
-            font-weight: 700;
-            line-height: 1.45;
-            margin-bottom: 12px;
-            text-shadow: 0 0 8px #00ffff, 1px 1px 3px #000;
-            letter-spacing: 0.5px;
-            max-width: 95%;
+        .flag-logo {
+            width: 96px;
+            height: auto;
+            margin-bottom: 14px;
+            display: block;
+            background: none;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .wait-headline {
+            color: #ffea00;
+            font-size: clamp(1.55rem, 6.8vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            text-shadow: 0 0 14px rgba(255, 234, 0, 0.85), 0 0 26px rgba(255, 0, 85, 0.55), 2px 2px 4px #000;
+            letter-spacing: 0.8px;
+            max-width: 96%;
         }
 
         .sub-invite-text {
             color: #ffffff;
-            font-size: clamp(0.85rem, 3.4vw, 1.02rem);
-            font-weight: 600;
+            font-size: clamp(1rem, 4.2vw, 1.25rem);
+            font-weight: 700;
             line-height: 1.4;
-            margin-top: 6px;
-            margin-bottom: 22px;
-            text-shadow: 0 0 8px #ff0055, 1px 1px 3px #000;
+            margin-top: 4px;
+            margin-bottom: 24px;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.55), 1px 1px 4px #000;
             letter-spacing: 0.4px;
-            max-width: 92%;
-        }
-
-        .highlight-gold {
-            color: #ffea00;
-            font-weight: 800;
-            text-shadow: 0 0 10px #ffea00;
+            max-width: 94%;
         }
 
         .highlight-green {
             color: #39ff14;
-            font-weight: 800;
-            text-shadow: 0 0 10px #39ff14;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px #39ff14, 1px 1px 3px #000;
         }
 
-        /* সরাসরি অর্গানিক লিংক বাটন */
         .cta-button {
             display: inline-flex;
             justify-content: center;
@@ -151,14 +157,13 @@
             border: none;
             outline: none;
             z-index: 10;
-            transition: background 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease, color 0.18s ease;
+            transition: background 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease, color 0.18s ease, opacity 0.25s ease;
             width: 90%;
             max-width: 380px;
             margin-top: 5px;
             animation: pulseNudge 1.5s infinite ease-in-out;
         }
 
-        /* ২য় টেক্সটের জন্য আলাদা রঙ */
         .cta-button.alt-mode {
             background: linear-gradient(90deg, #ff0055 0%, #ff3300 100%);
             color: #ffffff;
@@ -173,7 +178,7 @@
 
         .cta-label {
             display: inline-block;
-            transition: opacity 0.16s ease, transform 0.16s ease;
+            transition: opacity 0.14s ease, transform 0.14s ease;
         }
 
         .cta-label.swapping {
@@ -181,7 +186,6 @@
             transform: scale(0.95);
         }
 
-        /* বাটনের ভেতরে ছোট্ট বাফারিং স্পিনার */
         .btn-spinner {
             display: none;
             width: 18px;
@@ -195,36 +199,6 @@
 
         .cta-button.clicked .btn-spinner {
             display: inline-block;
-        }
-
-        .powered-by-sub {
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.9);
-            font-weight: 600;
-            margin-top: 15px;
-            letter-spacing: 0.8px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
-            white-space: nowrap;
-        }
-
-        .locanto-text {
-            font-weight: 900;
-            font-style: italic;
-        }
-        .lo-dark-blue { color: #1d4fa4; }
-        .can-vibrant-orange { color: #f26522; }
-        .to-reddish-orange { color: #c64416; }
-
-        .cta-button.alt-mode .lo-dark-blue,
-        .cta-button.alt-mode .can-vibrant-orange,
-        .cta-button.alt-mode .to-reddish-orange,
-        .cta-button:active .lo-dark-blue,
-        .cta-button.clicked .lo-dark-blue,
-        .cta-button:active .can-vibrant-orange,
-        .cta-button.clicked .can-vibrant-orange,
-        .cta-button:active .to-reddish-orange,
-        .cta-button.clicked .to-reddish-orange {
-            color: #fff !important;
         }
 
         .footer-copyright {
@@ -253,7 +227,6 @@
 <body oncontextmenu="return false;" onkeydown="return disableCopyProtection(event);">
 
     <div class="main-wrapper">
-        <!-- ব্যাকগ্রাউন্ড স্লাইডার -->
         <div class="bg-slider" id="bgSlider">
             <div class="bg-slide active" style="background-image: url('kg1.webp');" id="slide0"></div>
             <div class="bg-slide" style="background-image: url('kg2.webp');" id="slide1"></div>
@@ -265,30 +238,26 @@
 
         <div class="overlay" id="mainOverlay"></div>
 
-        <!-- মূল কন্টেইনার -->
         <div class="content-container" id="mainContent">
             <div class="middle-content">
-                <div class="instruction-text">
-                    Click <span class="highlight-gold">&gt;FUCK A LOCANTO GIRL&gt;</span> button below, complete <span class="highlight-green">SIGNUP</span> on next page &amp; fuck unlimited Locanto girls.
+                <img src="aus19.webp" alt="Australia Flag" class="flag-logo">
+
+                <div class="wait-headline">
+                   Like Fuck girls ass?
                 </div>
 
                 <div class="sub-invite-text">
-                    Feel free to ask any woman for instant FUCK. they are looking for a great time with you too!
+                    Fuck Aussie Girls Ass Near You — <span class="highlight-green">FREE to Join</span>
                 </div>
 
-                <!-- ডাইরেক্ট অর্গানিক লিংক বাটন -->
-                <a id="ctaBtn" href="https://jdatinger.com/tds?tds_campaign=s2690muz&tdsId=s2690muz_r&utm_term=1&utm_source=int&s1=int&clickid={clickid}&subid={upanak}&subid2={subid2}&affid=7d1d7a25" rel="nofollow noopener" class="cta-button">
+                <a id="ctaBtn" href="https://jdatinger.com/tds?tds_campaign=s8228muz&tdsId=s8228muz_r&utm_term={utm_term}&utm_source=int&s1=int&clickid={clickid}&subid={dateyak}&subid2={subid2}&affid=7d1d7a25" rel="nofollow noopener" class="cta-button">
                     <span class="btn-spinner" aria-hidden="true"></span>
-                    <span id="ctaLabel" class="cta-label">Fuck A <span class="locanto-text"><span class="lo-dark-blue">L</span><span class="lo-dark-blue">o</span><span class="can-vibrant-orange">c</span><span class="can-vibrant-orange">a</span><span class="can-vibrant-orange">n</span><span class="to-reddish-orange">t</span><span class="to-reddish-orange">o</span></span> Girl</span>
+                    <span id="ctaLabel" class="cta-label">FREE Fuck Now</span>
                 </a>
-
-                <div class="powered-by-sub">
-                    Powered by <span class="locanto-text"><span class="lo-dark-blue">L</span><span class="lo-dark-blue">o</span><span class="can-vibrant-orange">c</span><span class="can-vibrant-orange">a</span><span class="can-vibrant-orange">n</span><span class="to-reddish-orange">t</span><span class="to-reddish-orange">o</span></span>
-                </div>
             </div>
 
             <div class="footer-copyright">
-                Copyright © 2006-2026 Locanto™
+                Copyright © 2006-2026 All Rights Reserved
             </div>
         </div>
     </div>
@@ -303,7 +272,6 @@
         }
 
         (function() {
-            // ব্যাকগ্রাউন্ড স্লাইডার লজিক (২ সেকেন্ড পরপর)
             const slides = document.querySelectorAll('.bg-slide');
             let current = 0;
 
@@ -313,11 +281,10 @@
                 slides[current].classList.add('active');
             }, 2000);
 
-            // ২ সেকেন্ড পরপর বাটনের টেক্সট ও রঙ বদলানো
             const ctaBtn = document.getElementById('ctaBtn');
             const ctaLabel = document.getElementById('ctaLabel');
-            const defaultHTML = 'Fuck A <span class="locanto-text"><span class="lo-dark-blue">L</span><span class="lo-dark-blue">o</span><span class="can-vibrant-orange">c</span><span class="can-vibrant-orange">a</span><span class="can-vibrant-orange">n</span><span class="to-reddish-orange">t</span><span class="to-reddish-orange">o</span></span> Girl';
-            const altText = 'SingUp Next Page..';
+            const defaultText = 'FREE Fuck Now';
+            const altText = 'Signup Next Page';
             let showAlt = false;
 
             setInterval(() => {
@@ -328,14 +295,13 @@
                         ctaLabel.textContent = altText;
                         ctaBtn.classList.add('alt-mode');
                     } else {
-                        ctaLabel.innerHTML = defaultHTML;
+                        ctaLabel.textContent = defaultText;
                         ctaBtn.classList.remove('alt-mode');
                     }
                     ctaLabel.classList.remove('swapping');
-                }, 140);
+                }, 120);
             }, 2000);
 
-            // ক্লিক করলে সাথে সাথে লিংক খুলবে এবং বাটনের ভেতরে বাফারিং স্পিনার দেখাবে
             ctaBtn.addEventListener('click', () => {
                 ctaBtn.classList.add('clicked');
             });
